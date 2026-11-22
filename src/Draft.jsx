@@ -22,6 +22,15 @@ export function Commish({ me, friends, reload }) {
     <b>🛡️ Commissioner</b>
     <ResetDraft me={me} friends={friends} reload={reload} />
     <button className="pill ghost dlreset" disabled={busy} onClick={() => go('commish_reset_teams', 'Clear EVERY team (all picks, captains and swaps)? Points already scored stay.', n => `Cleared ${n} picks.`)}>🧹 Reset teams</button>
+    <button className="pill ghost dlreset" disabled={busy} onClick={async () => {
+      const names = friends.map(f => f.username).join(', ')
+      const who = prompt(`Give points to who? (${names})`, friends.find(f => f.id === me.id)?.username); if (!who) return
+      const f = friends.find(x => x.username.toLowerCase() === who.trim().toLowerCase()); if (!f) return alert('No manager called ' + who)
+      const n = parseInt(prompt(`How many points for ${f.username}? (use a minus to take away)`, '10'), 10); if (!n) return
+      const note = prompt('Reason (shows in the feed)', 'Commissioner bonus') || ''
+      setBusy(true); const { error } = await sb.rpc('commish_give_points', { p_user: f.id, p_points: n, p_note: note }); setBusy(false)
+      if (error) alert(error.message); else { alert(`${n > 0 ? '+' : ''}${n} to ${f.username}.`); reload() }
+    }}>➕ Give points</button>
     <button className="pill ghost dlreset" disabled={busy} onClick={() => go('commish_reset_points', 'Reset EVERYONE to 0 points for this season? (It can be undone.)', n => `Reset ${n} scoring entries. Everyone's on 0.`)}>0️⃣ Reset points</button>
   </div>
 }
