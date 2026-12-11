@@ -75,6 +75,7 @@ function FantasyLeague({ me, friends, openProfile }) {
   const [caps, setCaps] = useState([])
   const [trades, setTrades] = useState([])
   const [chipRows, setChipRows] = useState([])
+  const [chipGrants, setChipGrants] = useState([])
   const [vaults, setVaults] = useState([])
   const [streaks, setStreaks] = useState([])
   const [claims, setClaims] = useState([])
@@ -101,6 +102,7 @@ function FantasyLeague({ me, friends, openProfile }) {
     sb.from('fantasy_captains').select('*').eq('season', S.key).then(({ data }) => setCaps(data || []))
     sb.from('fantasy_trades').select('*').eq('season', S.key).order('created_at', { ascending: false }).then(({ data }) => setTrades(data || []))
     sb.from('fantasy_chips').select('*').eq('season', S.key).then(({ data }) => setChipRows(data || []))
+    sb.from('fantasy_chip_grants').select('user_id').eq('season', S.key).then(({ data }) => setChipGrants(data || []))
     sb.from('fantasy_vaults').select('*').eq('season', S.key).then(({ data }) => setVaults(data || []))
     sb.from('fantasy_streaks').select('*').eq('season', S.key).then(({ data }) => setStreaks(data || []))
     sb.from('fantasy_claims').select('*').eq('season', S.key).order('created_at', { ascending: false }).then(({ data }) => setClaims(data || []))
@@ -163,7 +165,7 @@ function FantasyLeague({ me, friends, openProfile }) {
     for (const e of cur) if (e.week < S.week && e.team_user) ((wk[e.week] ||= {})[e.team_user] = (wk[e.week][e.team_user] || 0) + e.points)
     const top = {}; for (const w of Object.values(wk)) { const arr = Object.values(w), n = arr.length
       for (const [u, p] of Object.entries(w)) if (arr.filter(x => x > p).length + 1 <= Math.ceil(n / 2)) top[u] = (top[u] || 0) + 1 }
-    return u => ({ earned: 1 + Math.floor((top[u] || 0) / 3), toNext: 3 - (top[u] || 0) % 3 }) }, [events, S.week])
+    return u => ({ earned: 1 + Math.floor((top[u] || 0) / 3) + chipGrants.filter(g => g.user_id === u).length, toNext: 3 - (top[u] || 0) % 3 }) }, [events, S.week, chipGrants])
   const chipNow = u => chipRows.find(c => c.user_id === u && c.week === S.week)?.chip
 
   if (!sb || !me) return <div className="card pad muted">Sign in to play the Fantasy League.</div>

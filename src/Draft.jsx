@@ -31,6 +31,12 @@ export function Commish({ me, friends, reload }) {
       setBusy(true); const { error } = await sb.rpc('commish_give_points', { p_user: f.id, p_points: n, p_note: note }); setBusy(false)
       if (error) alert(error.message); else { alert(`${n > 0 ? '+' : ''}${n} to ${f.username}.`); reload() }
     }}>➕ Give points</button>
+    <button className="pill ghost dlreset" disabled={busy} onClick={async () => {
+      const who = prompt(`Give a chip to who? (${friends.map(f => f.username).join(', ')})`, friends.find(f => f.id === me.id)?.username); if (!who) return
+      const f = friends.find(x => x.username.toLowerCase() === who.trim().toLowerCase()); if (!f) return alert('No manager called ' + who)
+      setBusy(true); const { data, error } = await sb.rpc('commish_give_chip', { p_user: f.id }); setBusy(false)
+      if (error) alert(error.message); else { alert(`🎴 Chip given. ${f.username} has ${data} to play.`); reload() }
+    }}>🎴 Give chip</button>
     <button className="pill ghost dlreset" disabled={busy} onClick={() => go('commish_reset_points', 'Reset EVERYONE to 0 points for this season? (It can be undone.)', n => `Reset ${n} scoring entries. Everyone's on 0.`)}>0️⃣ Reset points</button>
   </div>
 }

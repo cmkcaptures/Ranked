@@ -6,6 +6,12 @@ import './times.css'
 // ADD A NEW EDITION AT THE TOP every time features ship. id must be unique and increase (date-based).
 export const UPDATES = [
   {
+    id: '2026-12-11', headline: 'THE COMMISSIONER CAN NOW HAND OUT CHIPS',
+    items: [
+      ['🎴 Bonus chips', 'The commissioner can give any manager an extra chip. You get a notification, and it is ready to play from My team. The limit is still 3 chips a season.', 'League → My team'],
+    ],
+  },
+  {
     id: '2026-11-27', headline: 'SWAPS ARE BACK IN SIGHT',
     items: [
       ['🔄 Swap bar', 'My team now has a Swap a character panel at the top: tap who to drop, then pick their replacement. No more flipping cards to find it.', 'League → My team'],
