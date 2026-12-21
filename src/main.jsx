@@ -1,5 +1,5 @@
 // SITE SWITCH: true = Ranked is switched off for everyone (no app, no Supabase calls). Set to false to turn it back on.
-const SITE_OFF = true
+const SITE_OFF = false
 
 try { document.documentElement.dataset.theme = localStorage.getItem('ranked.theme') || 'ink' } catch {}
 if (SITE_OFF) {
