@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { sb } from './cloud.js'
+import { MARKET_ON } from './flags.js'
 
 export default function Lobby() {
   const [mode, setMode] = useState('in')
@@ -33,17 +34,17 @@ export default function Lobby() {
         <div className="ld-copy">
           <div className="ld-logo"><i>R</i><b>RANKED</b></div>
           <h1>Your anime life,<br /><em>turned into a game.</em></h1>
-          <p>Rank your favourites, settle "who would win" arguments, draft a fantasy league with your mates and trade characters like stocks when episodes drop.</p>
+          <p>Rank your favourites, settle "who would win" arguments, draft a fantasy league with your mates{MARKET_ON && ' and trade characters like stocks when episodes drop'}.</p>
           <div className="ld-cta"><button className="pill" onClick={() => { setMode('up'); document.querySelector('.lobbybox input')?.focus() }}>Join free</button>
             <a className="pill ghost" href="#/vs" onClick={() => setTimeout(() => location.reload(), 0)}>⚔️ Try the VS Arena (no account)</a></div>
           <div className="ld-feats">
             {[['⚔️', 'VS Arena', '46 fighters, every form. Who would win, with real powerscaling.'], ['🏆', 'Fantasy League', 'Draft characters; score when they power up, win fights or trend.'],
-              ['📈', 'Character Market', 'Buy, sell and short characters. Prices crash when they die.'], ['🎁', 'Wrapped & rankings', 'Your season as a manga story, your all-time top 10.']].map(([i, t, d]) =>
+              ...(MARKET_ON ? [['📈', 'Character Market', 'Buy, sell and short characters. Prices crash when they die.']] : [['🙈', 'Blind Taste Test', 'Name the anime from its plot with the title hidden.']]), ['🎁', 'Wrapped & rankings', 'Your season as a manga story, your all-time top 10.']].map(([i, t, d]) =>
               <div key={t}><b>{i} {t}</b><span>{d}</span></div>)}
           </div>
         </div>
         <div className="lobbybox">
-        <div className="kicker">Rank it. Rate it. Trade it.</div>
+        <div className="kicker">{MARKET_ON ? 'Rank it. Rate it. Trade it.' : 'Rank it. Rate it. Settle it.'}</div>
         <div className="tabs">
           <button className={mode === 'in' ? 'on' : ''} onClick={() => setMode('in')}>Sign in</button>
           <button className={mode === 'up' ? 'on' : ''} onClick={() => setMode('up')}>Join the squad</button>

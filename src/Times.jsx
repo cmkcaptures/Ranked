@@ -106,7 +106,7 @@ export default function Times({ me, friends, openProfile }) {
       </section>
       <section className="t-story ad">
         <div className="t-kicker">Advertisement</div>
-        <h3>GOT COINS?</h3><p>Vote the next IPO in the Market. Voters get first dibs. Terms: none. Refunds: also none.</p>
+        <h3>GOT COINS?</h3><p>Spend them wisely. Terms: none. Refunds: also none.</p>
       </section>
     </div>
     <footer className="t-foot">Printed automatically every week by The Ranked Times. No journalists were harmed.</footer>
